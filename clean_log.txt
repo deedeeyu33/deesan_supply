@@ -1,0 +1,54 @@
+Input file: data/relation.dta
+Output file: data/relation_clean.parquet
+Temporary database: data/relation_processing.db
+DuckDB connection established.
+Created staging table.
+
+Starting chunked reading (chunksize=50000)...
+  Processed 20 chunks, 1,050,000 rows (74,475 rows/sec)
+  Processed 40 chunks, 2,050,000 rows (75,647 rows/sec)
+  Processed 60 chunks, 3,050,000 rows (75,351 rows/sec)
+  Processed 80 chunks, 4,050,000 rows (75,777 rows/sec)
+  Processed 100 chunks, 5,050,000 rows (76,058 rows/sec)
+
+Finished reading all chunks.
+  Total chunks: 105
+  Total rows: 5,245,665
+  Time elapsed: 68.99 seconds
+  Throughput: 76,038 rows/sec
+
+Creating cleaned table with transformations...
+  Transformation completed in 1.47 seconds
+Dropping staging table to free space...
+Removing exact duplicates...
+  Deduplication completed in 4.60 seconds
+Dropping intermediate cleaned table...
+
+=== Data Diagnostics ===
+Rows before cleaning: 5,245,665
+Rows after deduplication: 4,634,423
+Duplicate rows removed: 611,242
+Reduction: 11.65%
+
+Distribution of relation_category:
+  customer: 1,837,765 (39.65%)
+  partner: 1,330,092 (28.7%)
+  competitor: 814,010 (17.56%)
+  supplier: 652,556 (14.08%)
+
+Year ranges:
+  start_year: 2003 to 2024
+  end_year: 2003 to 4000
+
+Saving to data/relation_clean.parquet...
+  Saved in 0.85 seconds
+  Output file size: 32.23 MB (0.03 GB)
+
+Cleaning up temporary database...
+  Removed data/relation_processing.db
+
+=== Processing Summary ===
+Total processing time: 75.98 seconds
+Input rows: 5,245,665
+Output rows: 4,634,423
+Output saved to: data/relation_clean.parquet

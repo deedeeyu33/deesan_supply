@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "filter_china_2018.py", line 120, in <module>
+    years = chunk['start_'].str[:4].astype(int)
+  File "/opt/anaconda3/lib/python3.8/site-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+  File "/opt/anaconda3/lib/python3.8/site-packages/pandas/core/accessor.py", line 182, in __get__
+    accessor_obj = self._accessor(obj)
+  File "/opt/anaconda3/lib/python3.8/site-packages/pandas/core/strings/accessor.py", line 181, in __init__
+    self._inferred_dtype = self._validate(data)
+  File "/opt/anaconda3/lib/python3.8/site-packages/pandas/core/strings/accessor.py", line 235, in _validate
+    raise AttributeError("Can only use .str accessor with string values!")
+AttributeError: Can only use .str accessor with string values!
+======================================================================
+FILTER RELATION.DTA FOR CHINESE COMPANIES (2018+)
+======================================================================
+Input file: data/relation.dta (18.9 GB)
+Output file: data/relation_sample_2018.csv
+Chunk size: 50,000 rows
+Target rows to collect: 100
+Filter criteria:
+  1. source_company_id OR target_company_id is Chinese
+  2. Year >= 2018 (based on start_ column)
+
+📂 Loading Chinese company IDs...
+Loading Chinese company IDs from data/company-china.csv...
+Loaded 371,015 rows, 71,659 unique company IDs
+✅ Loaded 71,659 Chinese company IDs
+✅ pyreadstat available for efficient reading
+
+📊 Reading metadata...
+   Total rows in file: 5,245,665
+   Columns: 33
+
+🔍 Starting chunked processing...
+   Total chunks to process: 105
+
+❌ ERROR during processing: Can only use .str accessor with string values!

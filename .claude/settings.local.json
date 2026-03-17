@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import pandas as pd; print\\('pandas version:', pd.__version__\\)\")",
+      "Bash(pip3 install:*)",
+      "Bash(python3 analyze_relation.py)",
+      "Bash(python3 -c \"import duckdb; print\\('DuckDB version:', duckdb.__version__\\)\")",
+      "Bash(python3 test_chunk.py 2>&1 | head -50)",
+      "Bash(python3 test_clean_small.py 2>&1)",
+      "Bash(python3 clean_relation_final.py 2>&1 | tee clean_log.txt)",
+      "Bash(python3 inspect_anomalies.py 2>&1)",
+      "Bash(python3 check_raw_end.py 2>&1)",
+      "Bash(python3 clean_relation_fixed.py 2>&1 | tee clean_fixed_log.txt)",
+      "Bash(python3 verify_clean.py 2>&1)"
+    ]
+  }
+}

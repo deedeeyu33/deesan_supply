@@ -1,0 +1,75 @@
+Input file: data/relation.dta
+Output file: data/relation_clean.parquet
+Temporary database: data/relation_processing_v2.db
+Removing existing output file data/relation_clean.parquet
+DuckDB connection established.
+Created staging table.
+
+Starting chunked reading (chunksize=50000)...
+  Processed 20 chunks, 1,050,000 rows (73,272 rows/sec)
+  Processed 40 chunks, 2,050,000 rows (73,383 rows/sec)
+  Processed 60 chunks, 3,050,000 rows (73,705 rows/sec)
+  Processed 80 chunks, 4,050,000 rows (74,707 rows/sec)
+  Processed 100 chunks, 5,050,000 rows (75,185 rows/sec)
+
+Finished reading all chunks.
+  Total chunks: 105
+  Total rows: 5,245,665
+  Time elapsed: 69.76 seconds
+  Throughput: 75,197 rows/sec
+
+Creating cleaned table with transformations...
+  Computing data quality metrics...
+  Rows with end_ containing '4000': 773,086
+  Rows with missing/empty end_: 0
+  Transformation completed in 1.50 seconds
+Dropping staging table to free space...
+Removing exact duplicates...
+  Deduplication completed in 4.53 seconds
+Dropping intermediate cleaned table...
+
+=== Data Diagnostics ===
+Rows before cleaning: 5,245,665
+Rows after deduplication: 4,634,407
+Duplicate rows removed: 611,258
+Reduction: 11.65%
+
+Distribution of relation_category:
+  customer: 1,837,757 (39.65%)
+  partner: 1,330,089 (28.7%)
+  competitor: 814,007 (17.56%)
+  supplier: 652,554 (14.08%)
+
+Year ranges:
+  start_year: 2003 to 2024
+  end_year: 2003 to 2025
+
+End_year distribution (top 10):
+  2025: 735,962 (15.88%)
+  2024: 419,392 (9.05%)
+  2023: 330,699 (7.14%)
+  2022: 308,668 (6.66%)
+  2020: 303,896 (6.56%)
+  2019: 291,425 (6.29%)
+  2018: 286,959 (6.19%)
+  2021: 280,665 (6.06%)
+  2017: 263,148 (5.68%)
+  2016: 223,334 (4.82%)
+
+Data corrections applied:
+  Rows with end_ containing '4000' (future placeholder): 773,086
+  Rows with missing/empty end_: 0
+  Total rows with end_year set to 2025: 773,086
+
+Saving to data/relation_clean.parquet...
+  Saved in 0.91 seconds
+  Output file size: 32.24 MB (0.03 GB)
+
+Cleaning up temporary database...
+  Removed data/relation_processing_v2.db
+
+=== Processing Summary ===
+Total processing time: 76.81 seconds
+Input rows: 5,245,665
+Output rows: 4,634,407
+Output saved to: data/relation_clean.parquet

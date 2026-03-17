@@ -1,0 +1,21 @@
+======================================================================
+SAMPLE LAST ROWS - Extract last 100k rows from relation.dta
+======================================================================
+Input file: relation.dta (18.9 GB)
+Output file: data/relation-sample.csv
+Rows to extract: 100,000
+✅ pyreadstat available for efficient reading
+   Large file detected, using chunk size: 30,000
+
+============================================================
+CONFIRM PROCESSING
+============================================================
+File size: 18.9 GB
+Method: pyreadstat direct read
+
+Proceed? (y/n): Traceback (most recent call last):
+  File "sample_last_rows.py", line 362, in <module>
+    main()
+  File "sample_last_rows.py", line 292, in main
+    response = input("\nProceed? (y/n): ").strip().lower()
+EOFError: EOF when reading a line
