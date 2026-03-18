@@ -1,0 +1,293 @@
+Inspecting data/company.dta (first 50,000 rows)...
+
+1. All column names:
+    1. start_
+    2. end_
+    3. id
+    4. name
+    5. name_native_lang
+    6. active
+    7. covered
+    8. ticker
+    9. investor_contact_name
+   10. home_region
+   11. cusip
+   12. isin
+   13. sedol
+   14. valoren
+   15. eu_code
+   16. company_id
+   17. country
+   18. province_name
+   19. zip
+   20. city
+   21. street1
+   22. street2
+   23. hq
+
+2. Reading first 50,000 rows in chunks of 10,000...
+   Successfully read 50,000 rows
+
+3. Data types:
+   start_: object
+   end_: object
+   id: object
+   name: object
+   name_native_lang: object
+   active: object
+   covered: object
+   ticker: object
+   investor_contact_name: object
+   home_region: object
+   cusip: object
+   isin: object
+   sedol: object
+   valoren: object
+   eu_code: object
+   company_id: object
+   country: object
+   province_name: object
+   zip: object
+   city: object
+   street1: object
+   street2: object
+   hq: object
+
+4. First 5 rows:
+       start_        end_    id                 name name_native_lang active covered ticker investor_contact_name home_region     cusip          isin sedol valoren eu_code company_id country province_name         zip    city          street1     street2 hq
+0  2003-04-03  2004-05-26  1000  Atlas Minerals Inc.                       Y       Y   ATMR                                US  04937110  US0493711073                             1000      US      Colorado  80202-2993  Denver  370 17th Street  Suite 3150  Y
+1  2004-05-26  2004-06-23  1000  Atlas Minerals Inc.                       Y       Y  ATMRE                                US  04937110  US0493711073                             1000      US      Colorado  80202-2993  Denver  370 17th Street  Suite 3150  Y
+2  2004-06-23  2005-10-01  1000  Atlas Minerals Inc.                       Y       Y   ATMR                                US  04937110  US0493711073                             1000      US      Colorado  80202-2993  Denver  370 17th Street  Suite 3150  Y
+3  2005-10-01  2008-09-11  1000  Atlas Minerals Inc.                       Y       Y                                       US                                                     1000      US      Colorado  80202-2993  Denver  370 17th Street  Suite 3150  Y
+4  2008-09-11  2009-05-19  1000    Atlas Corporation                       Y       Y                                       US                                                     1000      US      Colorado  80202-2993  Denver  370 17th Street  Suite 3150  Y
+
+5. Identifying key columns...
+   Potential identifier columns: ['id', 'ticker', 'cusip', 'isin', 'sedol', 'eu_code', 'company_id']
+   Potential country/region columns: ['home_region', 'country', 'city']
+   Potential exchange/listing columns: ['ticker']
+
+6. Value distribution for key columns (top 20 unique values):
+
+   --- country ---
+      US: 18,015 (36.03%)
+      : 7,762 (15.52%)
+      CN: 3,541 (7.08%)
+      CA: 1,708 (3.42%)
+      GB: 1,616 (3.23%)
+      AU: 1,403 (2.81%)
+      IN: 1,227 (2.45%)
+      JP: 1,178 (2.36%)
+      FR: 1,154 (2.31%)
+      ES: 814 (1.63%)
+      DE: 655 (1.31%)
+      KR: 638 (1.28%)
+      SE: 544 (1.09%)
+      HK: 502 (1.00%)
+      SG: 471 (0.94%)
+      IL: 455 (0.91%)
+      TW: 389 (0.78%)
+      IT: 356 (0.71%)
+      VN: 346 (0.69%)
+      ID: 329 (0.66%)
+      Unique values: 132
+
+   --- city ---
+      : 7,966 (15.93%)
+      New York: 778 (1.56%)
+      London: 730 (1.46%)
+      Tokyo: 579 (1.16%)
+      Houston: 491 (0.98%)
+      Hong Kong: 478 (0.96%)
+      Beijing: 467 (0.93%)
+      Dallas: 458 (0.92%)
+      Singapore: 454 (0.91%)
+      Toronto: 367 (0.73%)
+      Vancouver: 361 (0.72%)
+      Shanghai: 358 (0.72%)
+      Shenzhen: 338 (0.68%)
+      Sydney: 325 (0.65%)
+      Chicago: 307 (0.61%)
+      Seoul: 261 (0.52%)
+      Stockholm: 260 (0.52%)
+      Calgary: 247 (0.49%)
+      San Francisco: 239 (0.48%)
+      Paris: 235 (0.47%)
+      Unique values: 2,872
+
+   --- company_id ---
+      10428: 68 (0.14%)
+      10605: 53 (0.11%)
+      10363: 48 (0.10%)
+      10133: 45 (0.09%)
+      10369: 45 (0.09%)
+      10193: 44 (0.09%)
+      10645: 43 (0.09%)
+      10677: 42 (0.08%)
+      10260: 42 (0.08%)
+      10486: 41 (0.08%)
+      10312: 41 (0.08%)
+      10423: 40 (0.08%)
+      10371: 39 (0.08%)
+      10564: 39 (0.08%)
+      10528: 39 (0.08%)
+      10517: 39 (0.08%)
+      10120: 38 (0.08%)
+      10418: 38 (0.08%)
+      1019: 38 (0.08%)
+      10539: 37 (0.07%)
+      Unique values: 10,093
+
+   --- cusip ---
+      : 30,859 (61.72%)
+      P9423F10: 37 (0.07%)
+      896818101: 25 (0.05%)
+      872625108: 24 (0.05%)
+      893617209: 23 (0.05%)
+      88033G407: 23 (0.05%)
+      872540109: 23 (0.05%)
+      91338E101: 23 (0.05%)
+      913483103: 23 (0.05%)
+      891906109: 23 (0.05%)
+      911684108: 23 (0.05%)
+      882508104: 23 (0.05%)
+      23918K108: 23 (0.05%)
+      909214306: 23 (0.05%)
+      988498101: 23 (0.05%)
+      910047109: 22 (0.04%)
+      913456109: 22 (0.04%)
+      899905103: 22 (0.04%)
+      M8769Q102: 22 (0.04%)
+      904607108: 22 (0.04%)
+      Unique values: 2,434
+
+   --- eu_code ---
+      : 50,000 (100.00%)
+      Unique values: 1
+
+   --- sedol ---
+      : 33,848 (67.70%)
+      2893071: 34 (0.07%)
+      2931595: 33 (0.07%)
+      B3LGWH8: 32 (0.06%)
+      B4QG225: 32 (0.06%)
+      2903743: 32 (0.06%)
+      2064253: 32 (0.06%)
+      2918996: 31 (0.06%)
+      2919290: 30 (0.06%)
+      2898087: 30 (0.06%)
+      2897697: 30 (0.06%)
+      2901480: 30 (0.06%)
+      2911865: 30 (0.06%)
+      2989301: 30 (0.06%)
+      2885409: 30 (0.06%)
+      2098876: 30 (0.06%)
+      2512600: 29 (0.06%)
+      2911683: 29 (0.06%)
+      2004709: 29 (0.06%)
+      2917766: 29 (0.06%)
+      Unique values: 1,660
+
+   --- isin ---
+      : 32,021 (64.04%)
+      US9011451021: 46 (0.09%)
+      US8835561023: 38 (0.08%)
+      US8725401090: 37 (0.07%)
+      US9116841084: 37 (0.07%)
+      US6117421072: 37 (0.07%)
+      US8968181011: 36 (0.07%)
+      US0528001094: 36 (0.07%)
+      US9078181081: 36 (0.07%)
+      US8803491054: 35 (0.07%)
+      US8726251080: 35 (0.07%)
+      US8919061098: 34 (0.07%)
+      US8910921084: 34 (0.07%)
+      US8790801091: 34 (0.07%)
+      US8957351088: 34 (0.07%)
+      US8825081040: 34 (0.07%)
+      US8962391004: 34 (0.07%)
+      US8807791038: 34 (0.07%)
+      CA88157K1012: 34 (0.07%)
+      US8865471085: 34 (0.07%)
+      Unique values: 1,764
+
+   --- ticker ---
+      : 31,890 (63.78%)
+      THC: 43 (0.09%)
+      RIG: 41 (0.08%)
+      TG: 40 (0.08%)
+      UIS: 39 (0.08%)
+      TTNP: 38 (0.08%)
+      TMO: 38 (0.08%)
+      TEVA: 37 (0.07%)
+      TJX: 37 (0.07%)
+      USM: 37 (0.07%)
+      UBM: 37 (0.07%)
+      TER: 37 (0.07%)
+      UFPI: 36 (0.07%)
+      TGI: 36 (0.07%)
+      TMED: 36 (0.07%)
+      UNP: 36 (0.07%)
+      UAM: 36 (0.07%)
+      TRST: 35 (0.07%)
+      UAL: 35 (0.07%)
+      TDW: 35 (0.07%)
+      Unique values: 2,016
+
+   --- home_region ---
+      US: 18,569 (37.14%)
+      CN: 4,122 (8.24%)
+      : 2,304 (4.61%)
+      CA: 1,726 (3.45%)
+      GB: 1,725 (3.45%)
+      AU: 1,572 (3.14%)
+      IN: 1,304 (2.61%)
+      XZ: 1,279 (2.56%)
+      JP: 1,264 (2.53%)
+      FR: 1,247 (2.49%)
+      KY: 868 (1.74%)
+      ES: 845 (1.69%)
+      KR: 693 (1.39%)
+      DE: 689 (1.38%)
+      SE: 603 (1.21%)
+      SG: 505 (1.01%)
+      HK: 443 (0.89%)
+      IL: 442 (0.88%)
+      ID: 404 (0.81%)
+      IT: 393 (0.79%)
+      Unique values: 151
+
+   --- id ---
+      10428: 68 (0.14%)
+      10605: 53 (0.11%)
+      10363: 48 (0.10%)
+      10133: 45 (0.09%)
+      10369: 45 (0.09%)
+      10193: 44 (0.09%)
+      10645: 43 (0.09%)
+      10677: 42 (0.08%)
+      10260: 42 (0.08%)
+      10486: 41 (0.08%)
+      10312: 41 (0.08%)
+      10423: 40 (0.08%)
+      10371: 39 (0.08%)
+      10564: 39 (0.08%)
+      10528: 39 (0.08%)
+      10517: 39 (0.08%)
+      10120: 38 (0.08%)
+      10418: 38 (0.08%)
+      1019: 38 (0.08%)
+      10539: 37 (0.07%)
+      Unique values: 10,093
+
+7. Additional analysis:
+
+   Numeric vs string identifiers:
+   id: object, sample: ['1000', '1000', '1000']
+   ticker: object, sample: ['ATMR', 'ATMRE', 'ATMR']
+   cusip: object, sample: ['04937110', '04937110', '04937110']
+   isin: object, sample: ['US0493711073', 'US0493711073', 'US0493711073']
+   sedol: object, sample: ['', '', '']
+   eu_code: object, sample: ['', '', '']
+   company_id: object, sample: ['1000', '1000', '1000']
+
+Inspection complete.

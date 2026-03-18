@@ -11,7 +11,26 @@
       "Bash(python3 inspect_anomalies.py 2>&1)",
       "Bash(python3 check_raw_end.py 2>&1)",
       "Bash(python3 clean_relation_fixed.py 2>&1 | tee clean_fixed_log.txt)",
-      "Bash(python3 verify_clean.py 2>&1)"
+      "Bash(python3 verify_clean.py 2>&1)",
+      "Bash(python3 inspect_company.py 2>&1 | head -100)",
+      "Bash(python3 inspect_company.py 2>&1 > company_inspect_output.txt)",
+      "Bash(python3 check_company_ids.py 2>&1)",
+      "Bash(python3 extract_cn_companies.py 2>&1)",
+      "Bash(python3 verify_cn_companies.py 2>&1)",
+      "Bash(python -c \"import pandas as pd; df=pd.read_parquet\\('data/company_cn.parquet'\\); print\\(f'Rows: {len\\(df\\)}'\\); print\\(f'Unique: {df.company_id.nunique\\(\\)}'\\)\")",
+      "Bash(python3 -c \"import pandas as pd; df=pd.read_parquet\\('data/company_cn.parquet'\\); print\\('Rows:', len\\(df\\)\\); print\\('Unique:', df.company_id.nunique\\(\\)\\)\")",
+      "Bash(python3 -c \"import pyarrow; print\\('pyarrow available'\\)\" 2>&1 | head -5)",
+      "Bash(python3 -c \"import duckdb; print\\('duckdb ok'\\)\" 2>&1)",
+      "Bash(python3 -c \"import pyreadstat; print\\('pyreadstat ok'\\)\" 2>&1)",
+      "Bash(python3 create_cn_firm_list.py 2>&1)",
+      "Bash(python3 filter_cn_relations.py 2>&1)",
+      "Bash(python3 verify_cn_sample.py 2>&1)",
+      "Bash(python3 create_firm_year_structure.py 2>&1)",
+      "Bash(python3 verify_firm_year_structure.py 2>&1)",
+      "Bash(python3 inspect_csmar.py 2>&1)",
+      "Bash(python3 inspect_csmar_full.py 2>&1 | head -200)",
+      "Bash(python3 csmar_summary.py 2>&1)",
+      "Bash(python3 check_ticker_columns.py 2>&1)"
     ]
   }
 }
